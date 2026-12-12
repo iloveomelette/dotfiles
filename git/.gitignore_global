@@ -30,6 +30,9 @@ Network Trash Folder
 Temporary Items
 .apdisk
 
+# Claude Code (personal, machine-specific settings)
+**/.claude/settings.local.json
+
 # Ruby, Ruby on Rails
 .rdbg_history
 pry_history

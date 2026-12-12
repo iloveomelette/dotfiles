@@ -56,6 +56,11 @@ chmod 600 ~/.zshrc.local
 
 Commits to this repository are scanned by [gitleaks](https://github.com/gitleaks/gitleaks) in the pre-commit hook. `make all` enables it, or run `make hooks` manually.
 
+#### 4. Claude Code Settings
+
+`make link` also links `claude/CLAUDE.md`, `claude/settings.json`, `claude/rules/` and each skill in `claude/skills/` into `~/.claude/`.
+Existing files are moved to `~/.claude/backups/dotfiles-<timestamp>/` before linking.
+
 ## :memo: <samp>Note</samp>
 
 The installation process in the Makefile is tested on every push in this GitHub Action.
