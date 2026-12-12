@@ -11,6 +11,7 @@ This is a macOS-focused dotfiles repository that manages system configuration, s
 ### Directory Structure
 
 - `bin/`: Installation and setup scripts
+- `claude/`: Claude Code user settings (`CLAUDE.md`, `settings.json`, `skills/`, `rules/`)
 - `git/`: Git configuration files (`.gitconfig`, `.gitignore_global`, etc.)
 - `runcom/`: Shell runtime configuration (`.zshrc`, `.zprofile`)
 - `system/`: Shell customizations (`.aliases`, `.functions`)
@@ -19,7 +20,8 @@ This is a macOS-focused dotfiles repository that manages system configuration, s
 ### Symlink System
 
 The repository uses symlinks to connect dotfiles to their target locations:
-- `make link`: Symlinks files from `git/` and `runcom/` directories to `$HOME`
+- `make link`: Symlinks files from `git/` and `runcom/` directories to `$HOME`, and `claude/{CLAUDE.md,settings.json,skills,rules}` to `~/.claude/`
+  - Existing real files in `~/.claude` are moved to `~/.claude/backups/dotfiles-<timestamp>/` first
 - `make link-vscode`: Symlinks VSCode settings from `vscode/` to `~/Library/Application Support/Code/User/`
 
 ## Common Commands
@@ -56,6 +58,12 @@ brew bundle --file=bin/Brewfile
 ### Secrets and Machine-specific Settings
 - Never write tokens or credentials in tracked files. `runcom/.zshrc` sources `~/.zshrc.local` (untracked, mode 600) at the end; put secrets and installer-appended lines there.
 - `.githooks/pre-commit` runs `gitleaks` on staged changes. The `.gitignore` is a whitelist, so new tracked paths must be added with `!` rules.
+
+### Claude Code Settings
+- `claude/skills/<name>/SKILL.md`: user-level skills (the old `commands/` format is not used)
+- `claude/rules/*.md`: user-level rules; use `paths` frontmatter to load a rule only for matching files (e.g. `claude/rules/ruby.md`)
+- Claude Code writes to `~/.claude/settings.json` (e.g. `/model`, plugin toggles). Because it is a symlink, those changes appear as diffs in `claude/settings.json`; review and commit them.
+- Do not put secrets in `claude/settings.json`. Machine-specific overrides belong in `~/.claude/settings.local.json` (not managed here).
 
 ### Zsh Configuration
 - Uses zinit for plugin management (auto-installs on first run)
