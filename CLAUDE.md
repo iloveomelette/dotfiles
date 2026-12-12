@@ -20,7 +20,8 @@ This is a macOS-focused dotfiles repository that manages system configuration, s
 ### Symlink System
 
 The repository uses symlinks to connect dotfiles to their target locations:
-- `make link`: Symlinks files from `git/` and `runcom/` directories to `$HOME`, and `claude/{CLAUDE.md,settings.json,skills,rules}` to `~/.claude/`
+- `make link`: Symlinks files from `git/` and `runcom/` directories to `$HOME`, `claude/{CLAUDE.md,settings.json,rules}` to `~/.claude/`, and each `claude/skills/<name>` to `~/.claude/skills/<name>`
+  - `~/.claude/skills` itself stays a real directory, because Claude Code writes skills synced from the claude.ai account there (`skills/synced`, `skills/.trash`). Never link the whole directory into this public repository.
   - Existing real files in `~/.claude` are moved to `~/.claude/backups/dotfiles-<timestamp>/` first
 - `make link-vscode`: Symlinks VSCode settings from `vscode/` to `~/Library/Application Support/Code/User/`
 
@@ -60,7 +61,7 @@ brew bundle --file=bin/Brewfile
 - `.githooks/pre-commit` runs `gitleaks` on staged changes. The `.gitignore` is a whitelist, so new tracked paths must be added with `!` rules.
 
 ### Claude Code Settings
-- `claude/skills/<name>/SKILL.md`: user-level skills (the old `commands/` format is not used)
+- `claude/skills/<name>/SKILL.md`: user-level skills (the old `commands/` format is not used). After adding a skill, run `make link` to link it.
 - `claude/rules/*.md`: user-level rules; use `paths` frontmatter to load a rule only for matching files (e.g. `claude/rules/ruby.md`)
 - Claude Code writes to `~/.claude/settings.json` (e.g. `/model`, plugin toggles). Because it is a symlink, those changes appear as diffs in `claude/settings.json`; review and commit them.
 - Do not put secrets in `claude/settings.json`. Machine-specific overrides belong in `~/.claude/settings.local.json` (not managed here).

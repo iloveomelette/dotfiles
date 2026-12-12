@@ -58,7 +58,7 @@ Commits to this repository are scanned by [gitleaks](https://github.com/gitleaks
 
 #### 4. Claude Code Settings
 
-`make link` also links `claude/CLAUDE.md`, `claude/settings.json`, `claude/skills/` and `claude/rules/` into `~/.claude/`.
+`make link` also links `claude/CLAUDE.md`, `claude/settings.json`, `claude/rules/` and each skill in `claude/skills/` into `~/.claude/`.
 Existing files are moved to `~/.claude/backups/dotfiles-<timestamp>/` before linking.
 
 ## :memo: <samp>Note</samp>
