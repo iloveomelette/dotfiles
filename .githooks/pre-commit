@@ -1,0 +1,14 @@
+#!/bin/zsh
+#
+# Block commits that contain secrets such as API tokens.
+# Enabled by `make hooks` (sets core.hooksPath to .githooks).
+#
+set -u
+
+if ! command -v gitleaks >/dev/null 2>&1; then
+  echo -e "\033[0;31mError\033[0m gitleaks is not installed. Run \`make brew\` first."
+  echo "To commit anyway, use \`git commit --no-verify\`."
+  exit 1
+fi
+
+gitleaks git --pre-commit --staged --redact --no-banner --verbose
