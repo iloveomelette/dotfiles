@@ -44,6 +44,18 @@ ls -al ${HOME}/Library/Application\ Support/Code/User
 make link-vscode
 ```
 
+#### 3. Machine-specific Settings and Secrets
+
+Do not write tokens or credentials in `runcom/.zshrc`.
+Put them in `~/.zshrc.local` instead. This file is loaded at the end of `~/.zshrc` and is not managed by git.
+
+```sh
+touch ~/.zshrc.local
+chmod 600 ~/.zshrc.local
+```
+
+Commits to this repository are scanned by [gitleaks](https://github.com/gitleaks/gitleaks) in the pre-commit hook. `make all` enables it, or run `make hooks` manually.
+
 ## :memo: <samp>Note</samp>
 
 The installation process in the Makefile is tested on every push in this GitHub Action.

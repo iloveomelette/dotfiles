@@ -18,6 +18,11 @@
 !/.github/*
 !/.github/workflows/action.yml
 
+## git hooks ##
+
+!/.githooks/
+!/.githooks/pre-commit
+
 ## bin ##
 
 !/bin/

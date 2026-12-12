@@ -102,6 +102,25 @@ if command -v kubectl >/dev/null 2>&1; then
 fi
 
 #
+# =====================
+# Add local bin to PATH
+# =====================
+#
+typeset -U path PATH
+export PATH="$HOME/.local/bin:$PATH"
+
+#
+# ===========================================================
+# Load machine-specific settings and secrets (not git-managed)
+# ===========================================================
+#
+# Put tokens, credentials and lines appended by installers (e.g. gcloud)
+# in ~/.zshrc.local instead of this file.
+if [[ -r "$HOME/.zshrc.local" ]]; then
+  source "$HOME/.zshrc.local"
+fi
+
+#
 # =======
 # Wrap up
 # =======

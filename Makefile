@@ -1,6 +1,6 @@
 # Execute all.
 
-all: init link brew macos
+all: init link brew hooks macos
 
 # Initialize preferences.
 init:
@@ -19,6 +19,12 @@ brew:
 	@echo "\033[0;32mStart bundle...\033[0m"
 	@bin/brew.sh
 	@echo "\033[0;32m✨ success\033[0m Completed packages"
+
+# Enable git hooks (secret scanning with gitleaks).
+hooks:
+	@echo "\033[0;32mStart enabling git hooks...\033[0m"
+	@git -C "$(CURDIR)" config core.hooksPath .githooks
+	@echo "\033[0;32m✨ success\033[0m Enable git hooks"
 
 # Link vscode settings.
 link-vscode:

@@ -35,6 +35,7 @@ make link          # Symlink dotfiles (git, runcom)
 make brew          # Install packages via Brewfile
 make macos         # Apply macOS defaults
 make link-vscode   # Symlink VSCode settings
+make hooks         # Enable the gitleaks pre-commit hook (core.hooksPath = .githooks)
 ```
 
 ### Development Tasks
@@ -51,6 +52,10 @@ brew bundle --file=bin/Brewfile
 ```
 
 ## Key Implementation Details
+
+### Secrets and Machine-specific Settings
+- Never write tokens or credentials in tracked files. `runcom/.zshrc` sources `~/.zshrc.local` (untracked, mode 600) at the end; put secrets and installer-appended lines there.
+- `.githooks/pre-commit` runs `gitleaks` on staged changes. The `.gitignore` is a whitelist, so new tracked paths must be added with `!` rules.
 
 ### Zsh Configuration
 - Uses zinit for plugin management (auto-installs on first run)
