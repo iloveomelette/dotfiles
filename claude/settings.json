@@ -9,7 +9,8 @@
       "Read(./.env.*)",
       "Read(./secrets/**)",
       "Read(./config/credentials.json)",
-      "Read(./build)"
+      "Read(./build)",
+      "Read(~/Downloads/**)"
     ]
   },
   "model": "opus[1m]",
@@ -19,7 +20,7 @@
     "skill-creator@claude-plugins-official": true
   },
   "language": "japanese",
-  "effortLevel": "xhigh",
+  "effortLevel": "high",
   "agentPushNotifEnabled": true,
   "modelSettings": {
     "claude-opus-5-5": {
